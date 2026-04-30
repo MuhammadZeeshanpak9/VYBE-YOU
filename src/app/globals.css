@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fdfcff;
   --foreground: #171717;
+  --accent: #9F81B9;
+  --accent-light: #C0A8D1;
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(159, 129, 185, 0.1);
+
+  /* Fluid Typography Tokens */
+  --font-size-hero: clamp(3.5rem, 12vw, 9rem);
+  --font-size-h2: clamp(2.5rem, 8vw, 6rem);
+  --font-size-h3: clamp(1.5rem, 5vw, 3rem);
+  --font-size-body: clamp(1rem, 1.2vw, 1.25rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Outfit", var(--font-geist-sans);
+
+  --shadow-glass: 0 8px 32px 0 var(--glass-shadow);
+  --blur-glass: 16px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-body);
+}
+
+h1 {
+  font-size: var(--font-size-hero);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    padding: clamp(4rem, 10vw, 12rem) clamp(1rem, 5vw, 4rem);
+  }
+}
+
+.lenis.lenis-smooth {
+  height: auto;
 }
